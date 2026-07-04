@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실생활 필수 계산기 - Life Calculator Hub</title>
+    <meta name="description" content="단위 가격 비교, 할인율, 더치페이, 예적금 이자 계산을 하나로 해결하는 프리미엄 생활 계산기 허브">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="calculator"></i>
+                </div>
+                <div>
+                    <h1>실생활 계산기 허브</h1>
+                    <p>일상에서 꼭 필요한 계산기 모음</p>
+                </div>
+            </div>
+            <button id="theme-toggle" class="theme-btn" aria-label="테마 전환">
+                <i data-lucide="moon" class="theme-icon-dark"></i>
+                <i data-lucide="sun" class="theme-icon-light"></i>
+            </button>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="unit-price" id="tab-unit-price">
+                <i data-lucide="scale"></i>
+                <span>단위 가격 비교</span>
+            </button>
+            <button class="tab-btn" data-tab="discount" id="tab-discount">
+                <i data-lucide="percent"></i>
+                <span>할인율</span>
+            </button>
+            <button class="tab-btn" data-tab="split-bill" id="tab-split-bill">
+                <i data-lucide="users"></i>
+                <span>더치페이 / 팁</span>
+            </button>
+            <button class="tab-btn" data-tab="interest" id="tab-interest">
+                <i data-lucide="trending-up"></i>
+                <span>예적금 이자</span>
+            </button>
+        </nav>
+
+        <!-- Main Calculator Panels -->
+        <main class="main-content">
+            <!-- 1. Unit Price Calculator -->
+            <section id="unit-price" class="tab-panel active">
+                <div class="panel-header">
+                    <h2><i data-lucide="scale"></i> 단위 가격 비교</h2>
+                    <p>용량과 가격이 다른 두 제품 중 어떤 것이 더 저렴할까요?</p>
+                </div>
+                <div class="panel-body grid-2">
+                    <div class="calculator-inputs">
+                        <!-- Product A -->
+                        <div class="card product-card" id="card-product-a">
+                            <div class="card-badge">제품 A (기준)</div>
+                            <div class="form-group">
+                                <label for="prod-a-price">가격 (원)</label>
+                                <input type="number" id="prod-a-price" placeholder="예: 4,500" min="0" step="10">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="prod-a-weight">용량/중량</label>
+                                    <input type="number" id="prod-a-weight" placeholder="예: 500" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="prod-a-unit">단위</label>
+                                    <select id="prod-a-unit">
+                                        <option value="g">g (그램)</option>
+                                        <option value="ml">ml (밀리리터)</option>
+                                        <option value="ea">개/개입</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product B -->
+                        <div class="card product-card" id="card-product-b">
+                            <div class="card-badge color-secondary">제품 B (비교)</div>
+                            <div class="form-group">
+                                <label for="prod-b-price">가격 (원)</label>
+                                <input type="number" id="prod-b-price" placeholder="예: 8,200" min="0" step="10">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="prod-b-weight">용량/중량</label>
+                                    <input type="number" id="prod-b-weight" placeholder="예: 1000" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="prod-b-unit">단위</label>
+                                    <select id="prod-b-unit">
+                                        <option value="g">g (그램)</option>
+                                        <option value="ml">ml (밀리리터)</option>
+                                        <option value="ea">개/개입</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calculator-results flex-col">
+                        <div class="card result-card main-result-card">
+                            <h3>비교 결과</h3>
+                            <div id="unit-price-summary" class="result-highlight">정보를 입력해 주세요.</div>
+                            <div class="result-details">
+                                <div class="detail-row">
+                                    <span>제품 A 단위 가격:</span>
+                                    <strong id="prod-a-unit-price">-</strong>
+                                </div>
+                                <div class="detail-row">
+                                    <span>제품 B 단위 가격:</span>
+                                    <strong id="prod-b-unit-price">-</strong>
+                                </div>
+                                <div class="detail-row highlight-row" id="saving-row" style="display: none;">
+                                    <span>절약 효과:</span>
+                                    <strong id="price-saving-percent" class="text-success">-</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Discount Calculator -->
+            <section id="discount" class="tab-panel">
+                <div class="panel-header">
+                    <h2><i data-lucide="percent"></i> 할인율 계산기</h2>
+                    <p>원래 가격에서 세일된 최종 구매 가격과 할인 금액을 알아봅니다.</p>
+                </div>
+                <div class="panel-body grid-2">
+                    <div class="calculator-inputs card">
+                        <div class="form-group">
+                            <label for="original-price">원래 가격 (원)</label>
+                            <input type="number" id="original-price" placeholder="예: 50,000" min="0" step="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="discount-rate">할인율 (%)</label>
+                            <div class="input-slider-group">
+                                <input type="number" id="discount-rate" placeholder="예: 20" min="0" max="100">
+                                <input type="range" id="discount-slider" min="0" max="100" value="0">
+                            </div>
+                        </div>
+                        <div class="quick-buttons">
+                            <button class="btn btn-outline quick-discount" data-rate="10">10%</button>
+                            <button class="btn btn-outline quick-discount" data-rate="20">20%</button>
+                            <button class="btn btn-outline quick-discount" data-rate="30">30%</button>
+                            <button class="btn btn-outline quick-discount" data-rate="50">50%</button>
+                        </div>
+                    </div>
+
+                    <div class="calculator-results flex-col">
+                        <div class="card result-card main-result-card">
+                            <h3>최종 할인가</h3>
+                            <div id="final-discount-price" class="result-highlight">0 원</div>
+                            <div class="result-details">
+                                <div class="detail-row">
+                                    <span>원래 가격:</span>
+                                    <span id="original-price-val">-</span>
+                                </div>
+                                <div class="detail-row text-danger-row">
+                                    <span>할인되는 금액:</span>
+                                    <strong id="discounted-amount">-</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Split Bill & Tip Calculator -->
+            <section id="split-bill" class="tab-panel">
+                <div class="panel-header">
+                    <h2><i data-lucide="users"></i> 더치페이 / 팁 계산기</h2>
+                    <p>모임 식사비나 술값을 공평하게 나누고, 필요 시 팁도 계산해 줍니다.</p>
+                </div>
+                <div class="panel-body grid-2">
+                    <div class="calculator-inputs card">
+                        <div class="form-group">
+                            <label for="bill-amount">총 금액 (원)</label>
+                            <input type="number" id="bill-amount" placeholder="예: 84,000" min="0" step="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="people-count">나눌 인원수 (명)</label>
+                            <input type="number" id="people-count" placeholder="예: 4" min="1" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="tip-percent">팁 비율 (%) (선택사항)</label>
+                            <div class="input-slider-group">
+                                <input type="number" id="tip-percent" placeholder="0" min="0" max="100" value="0">
+                                <input type="range" id="tip-slider" min="0" max="50" value="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calculator-results flex-col">
+                        <div class="card result-card main-result-card">
+                            <h3>1인당 납부 금액</h3>
+                            <div id="split-per-person" class="result-highlight">0 원</div>
+                            <div class="result-details">
+                                <div class="detail-row">
+                                    <span>총 결제 금액 (팁 포함):</span>
+                                    <span id="total-with-tip">-</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>순수 팁 금액:</span>
+                                    <span id="tip-amount-val">-</span>
+                                </div>
+                                <div class="detail-row highlight-row">
+                                    <span>원단위 절사(1인당):</span>
+                                    <strong id="split-trimmed">-</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Savings & Interest Calculator -->
+            <section id="interest" class="tab-panel">
+                <div class="panel-header">
+                    <h2><i data-lucide="trending-up"></i> 예적금 이자 계산기</h2>
+                    <p>예금이나 적금 가입 시 만기 때 받을 실제 이자(일반과세 15.4% 기준)를 계산합니다.</p>
+                </div>
+                <div class="panel-body grid-2">
+                    <div class="calculator-inputs card">
+                        <div class="form-group">
+                            <label>납입 방식</label>
+                            <div class="radio-group">
+                                <input type="radio" id="type-deposit" name="savings-type" value="deposit" checked>
+                                <label for="type-deposit" class="radio-label">정기예금 (목돈 한번에)</label>
+                                
+                                <input type="radio" id="type-savings" name="savings-type" value="savings">
+                                <label for="type-savings" class="radio-label">정기적금 (매달 납입)</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="interest-principal" id="principal-label">예치 금액 (원)</label>
+                            <input type="number" id="interest-principal" placeholder="예: 10,000,000" min="0" step="10000">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="interest-rate">연이율 (%)</label>
+                                <input type="number" id="interest-rate" placeholder="예: 3.5" min="0" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="interest-period">기간 (개월)</label>
+                                <input type="number" id="interest-period" placeholder="예: 12" min="1" value="12">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calculator-results flex-col">
+                        <div class="card result-card main-result-card">
+                            <h3>만기 수령액 (세후)</h3>
+                            <div id="interest-total-receive" class="result-highlight">0 원</div>
+                            <div class="result-details">
+                                <div class="detail-row">
+                                    <span>총 납입 원금:</span>
+                                    <span id="interest-total-principal">-</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>세전 이자:</span>
+                                    <span id="interest-pre-tax">-</span>
+                                </div>
+                                <div class="detail-row text-danger-row">
+                                    <span>이자소득세 (15.4%):</span>
+                                    <strong id="interest-tax">-</strong>
+                                </div>
+                                <div class="detail-row highlight-row">
+                                    <span>세후 이자만 수령 시:</span>
+                                    <strong id="interest-after-tax">-</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 Life Calculator Hub. 모바일 및 데스크톱에서 바로 북마크하여 사용하실 수 있습니다.</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
